@@ -1,0 +1,44 @@
+.body{
+    background-color: aqua;
+    color: black;
+    font-family: Verdana, Arial, sans-serif;
+}
+#header{ 
+    text-align:center;
+}
+h1, h2, h3, h4{
+    front-family: Arial, sans-serif;
+}
+h1{
+    color: navy;
+}
+h4{
+    color: red;
+    text-decoration: underline;
+}
+#nav{
+    float: left;
+    width: 300px;
+    margin-top: 60px;
+}
+a:link{
+    color: navy;
+    text-decoration: underline;
+}
+a:hover{
+    background-color: navy;
+    color: silver;
+    text-decoration: underline;
+}
+a:visited, a:active{
+    color: red;
+    text-decoration: underline;
+}
+#main{
+    float: left;
+    border-left: 1px solid #212121;
+    padding: 1px;
+    width: 900px;
+    border-bottom: 1px dotted #212121;
+    background-color: white;
+}

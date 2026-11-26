@@ -1,0 +1,11 @@
+# depslib dependency file v1.0
+1793811844 source:c:\users\omnibook\onedrive\pictures\saved pictures\documents\tpalgo\main.c
+	<stdio.h>
+	<stdlib.h>
+
+1795608536 source:c:\users\omnibook\onedrive\pictures\saved pictures\documents\hestim_program\semestre1\algo et programmation1\tpalgo\main.c
+	<stdio.h>
+	<stdlib.h>
+	<math.h>
+	<stdbool.h>
+

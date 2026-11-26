@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NEXIQVERSE | Quiz & Intelligence</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <script src="firebase-config.js" defer></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" defer></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js" defer></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js" defer></script>
+    <script src="multiplayer.js?v=20261114-levels-1" defer></script>
+    <script src="app.js?v=20261114-levels-1" defer></script>
+</head>
+
+<body>
+
+    <!-- ÉCRAN DE CHARGEMENT -->
+
+    <div id="splash-screen">
+        <i class="fas fa-crown" aria-hidden="true"></i>
+        <h1>NEXIQVERSE</h1>
+        <p>JOUE • APPRENDS • GAGNE</p>
+    </div>
+
+    <div id="profile-setup-overlay" class="profile-setup-overlay" hidden>
+        <form id="profile-setup-form" class="profile-setup-card" role="dialog"
+            aria-modal="true" aria-labelledby="profile-setup-title">
+            <h2 id="profile-setup-title">CRÉE TON PROFIL JOUEUR</h2>
+            <p>Choisis un nom et un avatar avant de commencer. Ces infos restent sur cet appareil.</p>
+            <label for="profile-display-name">Nom ou pseudonyme</label>
+            <input id="profile-display-name" type="text" maxlength="24"
+                autocomplete="nickname" required>
+            <label for="profile-avatar-choice">Ton avatar</label>
+            <select id="profile-avatar-choice">
+                <option value="🐺">🐺 Loup</option>
+                <option value="🦊">🦊 Renard</option>
+                <option value="🐉">🐉 Dragon</option>
+                <option value="🚀">🚀 Fusée</option>
+                <option value="⚡">⚡ Éclair</option>
+                <option value="👑">👑 Couronne</option>
+            </select>
+            <label for="profile-photo-upload">Ou ajoute ta photo</label>
+            <input id="profile-photo-upload" type="file"
+                accept="image/jpeg,image/png,image/webp">
+            <div class="profile-photo-preview" aria-label="Aperçu de la photo de profil">
+                <span id="profile-photo-fallback" aria-hidden="true">🐺</span>
+                <img id="profile-photo-preview" alt="Aperçu de la photo de profil" hidden>
+            </div>
+            <p class="profile-photo-help">Photo JPG, PNG ou WEBP, redimensionnée et conservée sur cet appareil.</p>
+            <button id="remove-profile-photo" type="button" class="secondary-button" hidden>
+                RETIRER LA PHOTO
+            </button>
+            <p id="profile-setup-status" class="profile-setup-status"
+                role="status" aria-live="polite"></p>
+            <button type="submit" class="primary-button">CONTINUER VERS LE JEU</button>
+        </form>
+    </div>
+
+
+    <!-- NAVIGATION -->
+
+    <header class="main-header">
+
+        <a href="#home" class="logo">
+            NEXIQ<span>VERSE</span>
+        </a>
+
+        <nav>
+            <a href="#home">Accueil</a>
+            <a href="#games">Jeux</a>
+            <a href="#competitions">Compétitions</a>
+            <a href="#rankings">Classements</a>
+        </nav>
+
+        <div class="header-actions">
+            <button id="language-button">
+                <i class="fas fa-globe"></i>
+            </button>
+
+            <button id="profile-button">
+                <i class="fas fa-user"></i>
+            </button>
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- ACCUEIL -->
+
+        <section id="home" class="hero-section">
+
+                <div class="hero-content">
+
+                    <p class="subtitle"><i class="fas fa-sparkles"></i> TON UNIVERS DE DÉFIS</p>
+
+                    <h1>
+                        JOUE.
+                        <span>APPRENDS. GAGNE.</span>
+                    </h1>
+
+                    <p>
+                        Bienvenue dans NEXIQVERSE, l'univers où tes connaissances
+                        deviennent ta meilleure force.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <button id="play-button" class="primary-button">
+                            JOUER
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+
+                        <button id="explore-button" class="secondary-button">
+                            DÉCOUVRIR LES JEUX
+                        </button>
+
+                    </div>
+
+                    <div class="hero-player-card">
+                        <div class="player-avatar" aria-hidden="true">
+                            <span id="hero-player-avatar">🐺</span>
+                        </div>
+                        <div class="player-summary">
+                            <strong id="hero-player-name">NovaVex</strong>
+                            <small><i class="fas fa-star"></i> Niveau 12</small>
+                            <div class="xp-track" role="progressbar" aria-label="Progression XP" aria-valuenow="49" aria-valuemin="0" aria-valuemax="100">
+                                <span></span>
+                            </div>
+                            <small id="hero-player-xp" class="xp-label">0 XP</small>
+                        </div>
+                        <i class="fas fa-bell player-notification" aria-hidden="true"></i>
+                    </div>
+
+                </div>
+
+                <div class="hero-art" aria-label="Emblème NEXIQVERSE : tête de loup néon et couronne">
+                    <img class="reference-crest" src="assets/reference-crest.png" alt="Logo NEXIQVERSE : loup, couronne et lettre N néon">
+                </div>
+
+                <div class="home-dashboard">
+                    <article class="dashboard-challenge">
+                        <div class="challenge-icon"><i class="fas fa-trophy"></i></div>
+                        <div>
+                            <span class="live-label"><i class="fas fa-circle"></i> À LA UNE</span>
+                            <h2>Compétition en cours !</h2>
+                            <p>Rejoins les joueurs et tente de décrocher la victoire.</p>
+                        </div>
+                        <a href="#competitions" aria-label="Découvrir les compétitions"><i class="fas fa-arrow-right"></i></a>
+                    </article>
+                    <article class="dashboard-stat">
+                        <i class="fas fa-gamepad"></i>
+                        <span>Modes de jeu</span>
+                        <strong>4 univers à explorer</strong>
+                    </article>
+                    <article class="dashboard-stat">
+                        <i class="fas fa-medal"></i>
+                        <span>Ton prochain objectif</span>
+                        <strong>Gagner 100 XP</strong>
+                    </article>
+                </div>
+
+        </section>
+
+
+        <!-- ESPACE DE JEUX -->
+
+        <section id="games" class="games-section">
+
+            <div class="section-heading">
+                <p>DÉCOUVRE TON POTENTIEL</p>
+                <h2>EXPLORE LES UNIVERS</h2>
+            </div>
+
+            <div class="games-grid">
+
+                <article class="game-card">
+                    <img class="game-art" src="assets/reference-quizverse.png" alt="" aria-hidden="true">
+                    <h3>QUIZVERSE</h3>
+                    <p>Teste tes connaissances dans 20 domaines, trois difficultés et des niveaux de 10 questions.</p>
+                    <button id="quizverse-button">Jouer <i class="fas fa-arrow-right"></i></button>
+                </article>
+
+                <article class="game-card">
+                    <img class="game-art" src="assets/reference-duels.png" alt="" aria-hidden="true">
+                    <h3>DUELS</h3>
+                    <p>Défie un autre joueur en ligne avec des buzzers synchronisés.</p>
+                    <button id="duels-button">Jouer à deux <i class="fas fa-arrow-right"></i></button>
+                </article>
+
+                <article class="game-card">
+                    <img class="game-art" src="assets/reference-trophy.png" alt="" aria-hidden="true">
+                    <h3>COMPÉTITIONS</h3>
+                    <p>Affronte une autre équipe sur trois niveaux de 15 questions. Minimum : deux équipes de deux joueurs.</p>
+                    <button id="competitions-button">Rejoindre <i class="fas fa-arrow-right"></i></button>
+                </article>
+
+                <article class="game-card">
+                    <img class="game-art" src="assets/reference-competition.png" alt="" aria-hidden="true">
+                    <h3>TOURNOIS</h3>
+                    <p>Joue en équipes équilibrées sur trois niveaux. Minimum : quatre joueurs.</p>
+                    <button id="tournaments-button">Participer <i class="fas fa-arrow-right"></i></button>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUIZVERSE -->
+
+        <section id="quizverse-game" class="quiz-section" hidden>
+
+            <div class="section-heading">
+                <p>DÉFIE TES CONNAISSANCES</p>
+                <h2>QUIZVERSE</h2>
+                <p>Des questions mélangées parmi 20 domaines. Choisis ton niveau pour commencer.</p>
+            </div>
+
+            <!-- CHOIX DE LA DIFFICULTÉ -->
+
+            <div id="difficulty-screen" hidden>
+
+                <h3>CHOISIS UNE DIFFICULTÉ</h3>
+
+                <div class="difficulty-grid">
+
+                    <button class="difficulty-button easy" data-difficulty="easy">
+                        <span>🟢</span>
+                        <strong>FACILE</strong>
+                        <small>Pour commencer</small>
+                        <small class="difficulty-progress" data-progress-for="easy"></small>
+                    </button>
+
+                    <button class="difficulty-button medium" data-difficulty="medium">
+                        <span>🟠</span>
+                        <strong>MOYEN</strong>
+                        <small>Pour progresser</small>
+                        <small class="difficulty-progress" data-progress-for="medium"></small>
+                    </button>
+
+                    <button class="difficulty-button hard" data-difficulty="hard">
+                        <span>🔴</span>
+                        <strong>DIFFICILE</strong>
+                        <small>Pour les experts</small>
+                        <small class="difficulty-progress" data-progress-for="hard"></small>
+                    </button>
+
+                </div>
+
+                <p id="level-availability-note" class="multiplayer-help" aria-live="polite"></p>
+
+                <div id="level-resume-panel" class="level-resume-panel" hidden aria-live="polite">
+                    <p id="level-resume-status"></p>
+                    <div class="level-resume-actions">
+                        <button id="continue-level-button" class="primary-button">CONTINUER</button>
+                        <button id="restart-progression-button" class="secondary-button">RECOMMENCER AU NIVEAU 1</button>
+                    </div>
+                </div>
+
+                <button id="back-to-games-from-difficulty-button">
+                    <i class="fas fa-arrow-left"></i>
+                    Retour aux jeux
+                </button>
+
+            </div>
+
+
+            <!-- ÉCRAN DES QUESTIONS -->
+
+            <div id="challenge-setup" class="question-card" hidden>
+                <h3 id="challenge-setup-title">Préparer le match</h3>
+                <p>Les questions mélangent toutes les catégories. Le duel se joue à deux; les compétitions et tournois exigent au moins quatre joueurs répartis automatiquement en deux équipes équilibrées.</p>
+                <p>Choisis la difficulté de ce niveau. L’hôte choisira celle du prochain niveau.</p>
+                <div id="online-difficulty-picker" class="online-difficulty-picker" role="group" aria-label="Difficulté du niveau">
+                    <button type="button" class="online-difficulty-button selected" data-difficulty="easy" aria-pressed="true">FACILE</button>
+                    <button type="button" class="online-difficulty-button" data-difficulty="medium" aria-pressed="false">MOYEN</button>
+                    <button type="button" class="online-difficulty-button" data-difficulty="hard" aria-pressed="false">DIFFICILE</button>
+                </div>
+                <p id="online-difficulty-status" class="multiplayer-help"></p>
+                <div id="room-connect-controls">
+                <label for="multiplayer-player-name">Ton nom de joueur</label>
+                <input id="multiplayer-player-name" type="text" maxlength="24" value="NovaVex" autocomplete="nickname">
+                <p id="multiplayer-config-help" class="multiplayer-help" hidden>Le mode en ligne est indisponible pour le moment. Le quiz solo reste disponible.</p>
+                <div class="multiplayer-actions">
+                    <button id="create-room-button" class="primary-button">CRÉER UNE SALLE</button>
+                    <div class="join-room-controls">
+                        <label for="join-room-code">Code de la salle</label>
+                        <input id="join-room-code" type="text" maxlength="8" placeholder="Ex. A1B2C3D4" autocomplete="off">
+                        <button id="join-room-button" class="primary-button">REJOINDRE</button>
+                    </div>
+                </div>
+                </div>
+                <div id="room-lobby" hidden aria-live="polite">
+                    <p>Code à partager</p>
+                    <strong id="room-code-display"></strong>
+                    <p id="room-lobby-status"></p>
+                    <p id="room-team-roster" class="multiplayer-help" hidden></p>
+                    <button id="start-online-game-button" class="primary-button" hidden>COMMENCER LA PARTIE</button>
+                </div>
+                <div id="level-progression" hidden aria-live="polite">
+                    <p id="level-progression-status"></p>
+                    <button id="start-next-level-button" class="primary-button" hidden>COMMENCER LE NIVEAU SUIVANT</button>
+                </div>
+                <p id="multiplayer-error" class="multiplayer-error" role="alert" hidden></p>
+            </div>
+
+            <div id="quiz-question-screen" hidden>
+
+                <div id="challenge-mode-banner" hidden aria-live="polite"></div>
+                <div id="buzzer-panel" class="buzzer-panel" hidden>
+                    <p id="buzzer-status" aria-live="polite">Appuie sur ton buzzer pour répondre.</p>
+                    <div class="buzzer-buttons">
+                        <button class="buzzer-button" data-player="0"><i class="fas fa-bell"></i><span id="buzzer-player-one">NovaVex</span><small>BUZZER</small></button>
+                        <button class="buzzer-button" data-player="1"><i class="fas fa-bell"></i><span id="buzzer-player-two">Joueur 2</span><small>BUZZER</small></button>
+                    </div>
+                    <form id="buzzer-answer-form" hidden>
+                        <label for="buzzer-answer-input">Ta réponse</label>
+                        <div class="buzzer-answer-row">
+                            <input id="buzzer-answer-input" type="text" maxlength="180" autocomplete="off" required>
+                            <button type="submit" class="primary-button">RÉPONDRE</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="quiz-top-bar">
+
+                    <span id="question-number">Question 1</span>
+
+                    <span>
+                        XP : <strong id="quiz-score">0</strong>
+                    </span>
+
+                    <span>
+                        <i class="fas fa-clock"></i>
+                        <strong id="quiz-timer">20</strong>s
+                    </span>
+
+                </div>
+
+
+                <div class="progress-container">
+                    <div id="quiz-progress-bar"></div>
+                </div>
+
+
+                <div class="question-card">
+
+                    <div class="question-header">
+
+                        <h3 id="quiz-question">
+                            La question apparaîtra ici.
+                        </h3>
+
+                        <button id="hint-button" class="hint-button"
+                            title="Demander un indice">
+                            💡
+                        </button>
+
+                    </div>
+
+
+                    <!-- ESPACE DES INDICES -->
+
+                    <div id="hint-box" hidden>
+
+                        <h4>
+                            <i class="fas fa-lightbulb"></i>
+                            NEXIQ HINT
+                        </h4>
+
+                        <p id="hint-text"></p>
+
+                        <div class="hint-actions">
+
+                            <button id="next-hint-button">
+                                Indice suivant
+                            </button>
+
+                            <button id="reveal-answer-button">
+                                Révéler la réponse
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- RÉPONSES -->
+
+                    <div id="quiz-answers" class="answers-container">
+                    </div>
+
+
+                    <div id="quiz-feedback"></div>
+
+                    <button id="next-question-button" hidden>
+                        QUESTION SUIVANTE
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- RÉSULTATS -->
+
+            <div id="quiz-result-screen" hidden>
+
+                <i class="fas fa-trophy result-icon"></i>
+
+                <h2 id="quiz-result-title">QUIZ TERMINÉ !</h2>
+
+                <p>Voici ton résultat :</p>
+
+                <p id="challenge-result-summary" hidden></p>
+                <p id="level-result-summary" hidden aria-live="polite"></p>
+
+                <h3 id="final-score">0</h3>
+
+                <button id="restart-quiz-button">
+                    RECOMMENCER
+                </button>
+
+                <button id="back-to-games-button">
+                    RETOUR AUX JEUX
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- COMPÉTITIONS -->
+
+        <section id="competitions" class="competitions-section">
+
+            <div class="section-heading">
+                <p>MONTRE TON NIVEAU</p>
+                <h2>COMPÉTITIONS</h2>
+            </div>
+
+            <p>
+                Prépare-toi à relever des défis intellectuels
+                et à mesurer tes connaissances.
+            </p>
+
+            <div class="competition-actions">
+                <button id="competition-button">
+                    <i class="fas fa-trophy"></i> REJOINDRE LE DÉFI
+                </button>
+                <button id="start-tournament-button">
+                    <i class="fas fa-crown"></i> PARTICIPER AU TOURNOI
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- CLASSEMENTS -->
+
+        <section id="rankings" class="rankings-section">
+
+            <div class="section-heading">
+                <p>LES MEILLEURS JOUEURS</p>
+                <h2>CLASSEMENTS</h2>
+            </div>
+
+            <div id="ranking-list" aria-label="Classement de NovaVex">
+                <div class="ranking-heading"><span>JOUEUR</span><span>XP</span></div>
+                <div class="ranking-row current-player"><span class="ranking-place gold">01</span><span class="ranking-avatar"><span class="visually-hidden">Avatar</span><span id="ranking-player-avatar" aria-hidden="true">🐺</span></span><strong id="ranking-player-name">NovaVex</strong><span id="ranking-player-xp" class="ranking-xp">0</span></div>
+            </div>
+
+        </section>
+
+
+        <!-- PROFIL -->
+
+        <section id="profile" class="profile-section">
+
+            <div class="section-heading">
+                <p>TON ESPACE PERSONNEL</p>
+                <h2>MON PROFIL</h2>
+            </div>
+
+            <div class="profile-card">
+                <div class="profile-avatar"><span id="profile-player-avatar" aria-hidden="true">🐺</span></div>
+                <h3 id="profile-player-name">NovaVex</h3>
+                <p id="profile-player-handle">@NovaVex_NQ</p>
+                <div class="profile-level"><i class="fas fa-star"></i> Niveau 12</div>
+                <div class="xp-track" role="progressbar" aria-label="Progression XP du profil" aria-valuenow="49" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+                <small id="profile-player-xp" class="xp-label">0 XP</small>
+                <div class="profile-stats">
+                    <span><i class="fas fa-trophy"></i><strong id="profile-player-points">0</strong> Points</span>
+                    <span><i class="fas fa-star"></i><strong>45</strong> Victoires</span>
+                </div>
+                <div class="profile-badges"><i class="fas fa-medal"></i><i class="fas fa-crown"></i><i class="fas fa-gem"></i></div>
+            </div>
+
+            <div class="account-panel">
+                <h3>SAUVEGARDER MA PROGRESSION</h3>
+                <p>Connecte-toi pour retrouver tes niveaux et XP sur un autre appareil. Sans compte, la progression est gardée sur cet appareil.</p>
+                <label for="account-email">Adresse e-mail</label>
+                <input id="account-email" type="email" autocomplete="email">
+                <label for="account-password">Mot de passe</label>
+                <input id="account-password" type="password" minlength="6" autocomplete="current-password">
+                <div class="account-actions">
+                    <button id="sign-in-button" class="primary-button" type="button">SE CONNECTER</button>
+                    <button id="create-account-button" class="secondary-button" type="button">CRÉER UN COMPTE</button>
+                    <button id="sign-out-button" type="button" hidden>SE DÉCONNECTER</button>
+                </div>
+                <p id="account-status" class="multiplayer-help" role="status" aria-live="polite"></p>
+            </div>
+
+            <button id="edit-profile">
+                MODIFIER MON PROFIL
+            </button>
+
+        </section>
+
+
+        <!-- PARAMÈTRES -->
+
+        <section id="settings" class="settings-section">
+
+            <div class="section-heading">
+                <h2>PARAMÈTRES</h2>
+            </div>
+
+            <label for="language-select">
+                Langue :
+            </label>
+
+            <select id="language-select">
+                <option value="fr">Français</option>
+                <option value="en">English</option>
+                <option value="es">Español</option>
+                <option value="de">Deutsch</option>
+                <option value="it">Italiano</option>
+                <option value="pt">Português</option>
+                <option value="ru">Русский</option>
+                <option value="ja">日本語</option>
+                <option value="zh">中文</option>
+                <option value="ar">العربية</option>
+                <option value="ko">한국어</option>
+                <option value="hi">हिन्दी</option>
+                <option value="bn">বাংলা</option>
+                <option value="pa">ਪੰਜਾਬੀ</option>
+                <option value="jv">Basa Jawa</option>
+                <option value="ms">Bahasa Melayu</option>
+                <option value="vi">Tiếng Việt</option>
+                <option value="th">ภาษาไทย</option>
+                <option value="tr">Türkçe</option>
+                <option value="pl">Polski</option>
+                <option value="nl">Nederlands</option>
+                <option value="sv">Svenska</option>
+                <option value="no">Norsk</option>
+                <option value="da">Dansk</option>
+                <option value="af">Afrikaans</option>
+                <option value="tl">Filipino</option>
+            </select>
+
+        </section>
+
+    </main>
+
+
+    <!-- PIED DE PAGE -->
+
+    <footer>
+
+        <div class="footer-logo">
+            NEXIQVERSE
+        </div>
+
+        <p>JOUE • APPRENDS • GAGNE.</p>
+
+        <p>© 2026 NEXIQVERSE — Tous droits réservés.</p>
+
+    </footer>
+
+</body>
+</html>

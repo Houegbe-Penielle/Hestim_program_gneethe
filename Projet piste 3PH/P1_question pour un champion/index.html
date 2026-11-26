@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NEXIQVERSE - La plateforme internationale de quiz, de défis et de compétitions intellectuelles.">
+
+    <title>NEXIQVERSE | Enter the Universe</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Icônes -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- JavaScript -->
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- ÉCRAN DE DÉMARRAGE -->
+    <div id="splash-screen">
+        <div class="splash-logo">
+            <span>NEX</span>IQ<span>VERSE</span>
+        </div>
+        <p>ENTER THE UNIVERSE</p>
+    </div>
+
+    <!-- APPLICATION PRINCIPALE -->
+    <div id="app">
+
+        <!-- HEADER -->
+        <header class="header">
+
+            <div class="logo">
+                NEX<span>IQ</span>VERSE
+            </div>
+
+            <nav class="navigation">
+                <a href="#home">Accueil</a>
+                <a href="#games">Jeux</a>
+                <a href="#competitions">Compétitions</a>
+                <a href="#rankings">Classements</a>
+            </nav>
+
+            <div class="header-actions">
+
+                <button id="language-button">
+                    <i class="fas fa-globe"></i>
+                    FR
+                </button>
+
+                <button id="profile-button">
+                    <i class="fas fa-user-circle"></i>
+                    Profil
+                </button>
+
+            </div>
+        </header>
+
+        <!-- PAGE D'ACCUEIL -->
+        <main id="home">
+
+            <!-- SECTION HERO -->
+            <section class="hero">
+
+                <div class="hero-content">
+
+                    <p class="welcome">
+                        WELCOME TO THE FUTURE
+                    </p>
+
+                    <h1>
+                        YOUR MIND.<br>
+                        YOUR POWER.<br>
+                        <span>YOUR UNIVERSE.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Défie ton intelligence, affronte des joueurs
+                        du monde entier et repousse tes limites.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <button id="play-button">
+                            JOUER MAINTENANT
+                        </button>
+
+                        <button id="explore-button">
+                            EXPLORER
+                        </button>
+
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="universe-circle">
+                        <span>N</span>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- MODES DE JEU -->
+            <section id="games" class="games-section">
+
+                <div class="section-title">
+                    <p>DISCOVER YOUR CHALLENGE</p>
+                    <h2>MODES DE JEU</h2>
+                </div>
+
+                <div class="games-container">
+
+                    <!-- QUIZVERSE -->
+                    <article class="game-card">
+
+                        <i class="fas fa-brain"></i>
+
+                        <h3>QUIZVERSE</h3>
+
+                        <p>
+                            Teste tes connaissances dans
+                            différents domaines.
+                        </p>
+
+                        <button id="quizverse-button">
+                            Découvrir
+                        </button>
+
+                    </article>
+
+                    <!-- DUELS -->
+                    <article class="game-card">
+
+                        <i class="fas fa-bolt"></i>
+
+                        <h3>DUELS</h3>
+
+                        <p>
+                            Affronte d'autres joueurs dans
+                            des défis intellectuels.
+                        </p>
+
+                        <button id="duels-button">
+                            Découvrir
+                        </button>
+
+                    </article>
+
+                    <!-- COMPÉTITIONS -->
+                    <article class="game-card">
+
+                        <i class="fas fa-users"></i>
+
+                        <h3>COMPÉTITIONS</h3>
+
+                        <p>
+                            Participe à des compétitions
+                            avec plusieurs joueurs.
+                        </p>
+
+                        <button id="competitions-button">
+                            Découvrir
+                        </button>
+
+                    </article>
+
+                    <!-- TOURNOIS -->
+                    <article class="game-card">
+
+                        <i class="fas fa-trophy"></i>
+
+                        <h3>TOURNOIS</h3>
+
+                        <p>
+                            Mesure ton niveau dans des
+                            tournois internationaux.
+                        </p>
+
+                        <button id="tournaments-button">
+                            Découvrir
+                        </button>
+
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- ESPACE DU JEU QUIZVERSE -->
+            <section id="quizverse-game" class="games-section" hidden>
+
+                <div class="section-title">
+                    <p>TEST YOUR KNOWLEDGE</p>
+                    <h2>QUIZVERSE</h2>
+                </div>
+
+                <!-- CHOIX DE CATÉGORIE -->
+                <div id="quiz-category-screen">
+
+                    <h3>Choisis ta catégorie</h3>
+
+                    <div id="quiz-categories">
+
+                        <button class="category-button" data-category="culture">
+                            <i class="fas fa-globe"></i>
+                            Culture générale
+                        </button>
+
+                        <button class="category-button" data-category="science">
+                            <i class="fas fa-flask"></i>
+                            Sciences
+                        </button>
+
+                        <button class="category-button" data-category="history">
+                            <i class="fas fa-landmark"></i>
+                            Histoire
+                        </button>
+
+                        <button class="category-button" data-category="technology">
+                            <i class="fas fa-microchip"></i>
+                            Technologie
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- ÉCRAN DES QUESTIONS -->
+                <div id="quiz-question-screen" hidden>
+
+                    <div class="quiz-information">
+
+                        <p>
+                            Question
+                            <span id="question-number">1</span>
+                        </p>
+
+                        <p>
+                            Score :
+                            <span id="quiz-score">0</span>
+                        </p>
+
+                        <p>
+                            Temps :
+                            <span id="quiz-timer">20</span> s
+                        </p>
+
+                    </div>
+
+                    <div class="quiz-progress">
+                        <div id="quiz-progress-bar"></div>
+                    </div>
+
+                    <h3 id="quiz-question">
+                        La question apparaîtra ici.
+                    </h3>
+
+                    <div id="quiz-answers">
+
+                        <button class="answer-button" data-answer="0">
+                            Réponse A
+                        </button>
+
+                        <button class="answer-button" data-answer="1">
+                            Réponse B
+                        </button>
+
+                        <button class="answer-button" data-answer="2">
+                            Réponse C
+                        </button>
+
+                        <button class="answer-button" data-answer="3">
+                            Réponse D
+                        </button>
+
+                    </div>
+
+                    <p id="quiz-feedback" aria-live="polite"></p>
+
+                </div>
+
+                <!-- ÉCRAN DES RÉSULTATS -->
+                <div id="quiz-result-screen" hidden>
+
+                    <i class="fas fa-trophy"></i>
+
+                    <h3>QUIZ TERMINÉ !</h3>
+
+                    <p>
+                        Ton score :
+                        <span id="final-score">0</span>
+                    </p>
+
+                    <button id="restart-quiz-button">
+                        Recommencer
+                    </button>
+
+                    <button id="back-to-games-button">
+                        Retour aux jeux
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- COMPÉTITIONS -->
+            <section id="competitions" class="competition-section">
+
+                <p>GLOBAL CHALLENGES</p>
+
+                <h2>
+                    THE WORLD IS YOUR
+                    <span>PLAYGROUND</span>
+                </h2>
+
+                <p>
+                    Rejoins des compétitions internationales
+                    et confronte ton intelligence au monde entier.
+                </p>
+
+                <button id="competition-button">
+                    Voir les compétitions
+                </button>
+
+            </section>
+
+            <!-- CLASSEMENTS -->
+            <section id="rankings" class="rankings-section">
+
+                <h2>CLASSEMENTS</h2>
+
+                <p>
+                    Découvre les meilleurs joueurs de NEXIQVERSE.
+                </p>
+
+                <div id="ranking-list">
+                    <p>Les classements seront disponibles prochainement.</p>
+                </div>
+
+            </section>
+
+            <!-- PROFIL -->
+            <section id="profile" class="profile-section">
+
+                <h2>MON ESPACE</h2>
+
+                <div class="profile-card">
+
+                    <i class="fas fa-user-circle"></i>
+
+                    <h3>Mon profil</h3>
+
+                    <p>
+                        Personnalise ton identité et suis
+                        ta progression.
+                    </p>
+
+                    <button id="edit-profile">
+                        Modifier mon profil
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- PARAMÈTRES -->
+            <section id="settings" class="settings-section">
+
+                <h2>PARAMÈTRES</h2>
+
+                <div class="settings-card">
+
+                    <label for="language-select">
+                        Langue de l'application
+                    </label>
+
+                    <select id="language-select">
+
+                        <option value="fr">Français</option>
+                        <option value="en">English</option>
+                        <option value="es">Español</option>
+                        <option value="ar">العربية</option>
+                        <option value="zh">中文</option>
+                        <option value="ja">日本語</option>
+                        <option value="de">Deutsch</option>
+                        <option value="pt">Português</option>
+                        <option value="ru">Русский</option>
+                        <option value="ko">한국어</option>
+
+                    </select>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <div class="logo">
+                NEX<span>IQ</span>VERSE
+            </div>
+
+            <p>
+                THINK BEYOND LIMITS.
+                PLAY BEYOND BORDERS.
+            </p>
+
+            <p>
+                © 2026 NEXIQVERSE. All rights reserved.
+            </p>
+
+        </footer>
+
+    </div>
+
+</body>
+</html>

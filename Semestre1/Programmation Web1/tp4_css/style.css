@@ -1,0 +1,195 @@
+/* exercice 1 
+body {color:blue;}
+h1 {color:green;}
+.h1 {color:blue;}
+li+li {color:yellow;}
+ol[start] li {color:purple;}
+ul {color:black;}
+h1+ul>li+li {color:orange;}
+h1+ul>li {color:red;}
+h1+ul {color:blue;}
+*/
+
+
+/* =================================
+   1. STYLE GENERAL
+================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #1f222b;
+    color: #e8f2ff;
+    padding: 30px;
+    line-height: 1.7;
+}
+
+
+/* =================================
+   2. EN-TETE DU BLOG
+================================= */
+
+header {
+    text-align: center;
+    padding: 35px 15px;
+    margin-bottom: 30px;
+}
+
+.signature {
+    color: #00bfff;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 5px;
+    margin-bottom: 10px;
+}
+
+h1 {
+    font-size: 42px;
+    color: white;
+    letter-spacing: 3px;
+}
+
+.subtitle {
+    color: #8995a8;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+
+/* =================================
+   3. SECTION DES ARTICLES
+================================= */
+
+.blog {
+    max-width: 850px;
+    margin: auto;
+}
+
+
+/* =================================
+   4. STYLE DES ARTICLES
+================================= */
+
+.article {
+    background-color: #d4e4ff;
+    padding: 30px;
+    margin-bottom: 25px;
+    border: 1px solid #29364b;
+    border-left: 4px solid #10607a;
+    border-radius: 12px;
+
+    transition: background-color 0.4s ease,
+                transform 0.4s ease,
+                box-shadow 0.4s ease;
+}
+
+
+/* =================================
+   5. TITRES DES ARTICLES
+================================= */
+
+.article h2 {
+    color: #434343;
+    text-align: center;
+    font-weight: bold;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+
+/* =================================
+   6. DATES DE PUBLICATION
+================================= */
+
+.article .date {
+    font-style: italic;
+    text-align: center;
+    margin-bottom: 18px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Première date : bleu électrique */
+
+.date-one {
+    color: #00bfff;
+}
+
+/* Deuxième date : violet */
+
+.date-two {
+    color: #b57aff;
+}
+
+/* Troisième date : cyan */
+
+.date-three {
+    color: #00e5d4;
+}
+
+
+/* =================================
+   7. CONTENU DES ARTICLES
+================================= */
+
+.article p:not(.date) {
+    color: #bdc8d8;
+    font-size: 15px;
+    text-align: justify;
+}
+
+
+/* =================================
+   8. EFFET AU SURVOL (HOVER)
+================================= */
+
+.article:hover {
+    background-color: #24344a;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 191, 255, 0.15);
+    border-left-color: #105d66;
+}
+
+
+/* =================================
+   9. PIED DE PAGE
+================================= */
+
+footer {
+    text-align: center;
+    margin-top: 50px;
+    padding: 20px;
+    border-top: 1px solid #29364b;
+    color: #78869b;
+    font-size: 12px;
+}
+
+
+/* =================================
+   10. ADAPTATION AUX TELEPHONES
+================================= */
+
+@media screen and (max-width: 600px) {
+
+    body {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    .article {
+        padding: 20px;
+    }
+
+    .article h2 {
+        font-size: 19px;
+    }
+
+}

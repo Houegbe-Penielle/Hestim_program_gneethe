@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercice HTML</title>
+</head>
+<body>
+
+    <!-- Liste des pays -->
+    <label for="pays"><b>Pays</b></label>
+    <select id="pays" name="pays" size="3">
+        <option selected>Maroc</option>
+        <option>Tunisie</option>
+        <option>Égypte</option>
+    </select>
+
+    <hr>
+
+    <form>
+        <!-- Nom -->
+        <label for="nom">Entrez votre nom :</label>
+        <input type="text" id="nom" name="nom">
+
+        <hr>
+
+        <!-- Choix de l'âge -->
+        <h3>Cochez la case correspondant à votre cas :</h3>
+
+        <input type="radio" id="age1" name="age" value="moins18">
+        <label for="age1">Moins de 18 ans</label>
+        <br>
+
+        <input type="radio" id="age2" name="age" value="18-20">
+        <label for="age2">De 18 à 20 ans</label>
+        <br>
+
+        <input type="radio" id="age3" name="age" value="plus20">
+        <label for="age3">Plus de 20 ans</label>
+
+        <!-- Sport préféré -->
+        <h3>Quel est votre sport préféré :</h3>
+
+        <select id="sport" name="sport">
+            <option>Football</option>
+            <option>Basketball</option>
+            <option>Karaté</option>
+            <option>Judo</option>
+            <option>Tennis</option>
+        </select>
+
+        <hr>
+
+        <!-- Zone de texte -->
+        <h3>Exprimez-vous :</h3>
+
+        <textarea id="expression" name="expression"
+                  rows="4" cols="20">À vous</textarea>
+
+        <br><br>
+
+        <input type="submit" value="Envoyer">
+        <input type="reset" value="Effacer">
+    </form>
+
+</body>
+</html>

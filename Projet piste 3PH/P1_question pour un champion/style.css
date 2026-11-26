@@ -1,0 +1,997 @@
+/* =========================================
+   NEXIQVERSE
+   FUTURISTIC GAMING INTERFACE
+   ========================================= */
+
+/* IMPORTATION DES POLICES */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+
+/* =========================================
+   1. VARIABLES ET CONFIGURATION
+   ========================================= */
+
+:root {
+    --background: #070710;
+    --background-light: #101020;
+    --card-background: #121225;
+
+    --primary: #8b5cf6;
+    --secondary: #00d9ff;
+    --accent: #ff38c7;
+
+    --text: #ffffff;
+    --text-muted: #a5a5bd;
+
+    --border: rgba(255,255,255,0.09);
+
+    --purple-glow: 0 0 25px rgba(139,92,246,0.5);
+    --blue-glow: 0 0 25px rgba(0,217,255,0.4);
+
+    --transition: 0.3s ease;
+}
+
+
+/* =========================================
+   2. RESET GLOBAL
+   ========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+button,
+select {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+button {
+    border: none;
+}
+
+
+/* =========================================
+   3. ÉCRAN DE DÉMARRAGE
+   ========================================= */
+
+#splash-screen {
+    position: fixed;
+    inset: 0;
+    background: #05050c;
+    z-index: 9999;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    animation: splashDisappear 1s ease 2.5s forwards;
+}
+
+.splash-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-weight: 900;
+    letter-spacing: 5px;
+
+    color: white;
+
+    text-shadow:
+        0 0 15px var(--primary),
+        0 0 35px var(--secondary);
+
+    animation: logoPulse 2s infinite alternate;
+}
+
+.splash-logo span:first-child {
+    color: var(--secondary);
+}
+
+.splash-logo span:last-child {
+    color: var(--primary);
+}
+
+#splash-screen p {
+    margin-top: 20px;
+    color: var(--secondary);
+    letter-spacing: 7px;
+    font-size: 12px;
+}
+
+@keyframes logoPulse {
+    from {
+        transform: scale(1);
+        opacity: 0.7;
+    }
+
+    to {
+        transform: scale(1.08);
+        opacity: 1;
+    }
+}
+
+@keyframes splashDisappear {
+    to {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+}
+
+
+/* =========================================
+   4. HEADER ET NAVIGATION
+   ========================================= */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    min-height: 85px;
+    padding: 15px 7%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+
+    background: rgba(7,7,16,0.92);
+    backdrop-filter: blur(20px);
+
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 2px;
+
+    white-space: nowrap;
+}
+
+.logo span {
+    color: var(--secondary);
+    text-shadow: var(--blue-glow);
+}
+
+.navigation {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.navigation a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+
+    transition: var(--transition);
+}
+
+.navigation a:hover {
+    color: var(--secondary);
+    text-shadow: var(--blue-glow);
+}
+
+.header-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.header-actions button {
+    padding: 10px 15px;
+    border-radius: 8px;
+
+    color: white;
+    background: var(--background-light);
+
+    border: 1px solid var(--border);
+
+    transition: var(--transition);
+}
+
+.header-actions button:hover {
+    border-color: var(--secondary);
+    box-shadow: var(--blue-glow);
+    transform: translateY(-3px);
+}
+
+
+/* =========================================
+   5. SECTION ACCUEIL
+   ========================================= */
+
+.hero {
+    min-height: 650px;
+    padding: 100px 8%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 80% 50%,
+            rgba(139,92,246,0.15),
+            transparent 40%
+        );
+}
+
+.hero-content {
+    max-width: 650px;
+    z-index: 2;
+}
+
+.welcome {
+    color: var(--secondary);
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: 13px;
+    letter-spacing: 5px;
+
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: clamp(35px, 5vw, 65px);
+    font-weight: 900;
+    line-height: 1.3;
+    letter-spacing: 2px;
+}
+
+.hero h1 span {
+    color: var(--secondary);
+
+    text-shadow:
+        0 0 15px rgba(0,217,255,0.5),
+        0 0 35px rgba(0,217,255,0.3);
+}
+
+.hero-description {
+    color: var(--text-muted);
+
+    max-width: 500px;
+    margin-top: 25px;
+
+    font-size: 15px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 18px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.hero-buttons button {
+    padding: 16px 28px;
+
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    border-radius: 6px;
+
+    transition: var(--transition);
+}
+
+#play-button {
+    color: white;
+
+    background: linear-gradient(
+        120deg,
+        var(--primary),
+        #5425d8
+    );
+
+    box-shadow: var(--purple-glow);
+}
+
+#play-button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 35px rgba(139,92,246,0.8);
+}
+
+#explore-button {
+    background: transparent;
+    color: var(--secondary);
+
+    border: 1px solid var(--secondary);
+}
+
+#explore-button:hover {
+    background: var(--secondary);
+    color: #05050c;
+
+    box-shadow: var(--blue-glow);
+}
+
+
+/* =========================================
+   6. VISUEL FUTURISTE
+   ========================================= */
+
+.hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-width: 300px;
+}
+
+.universe-circle {
+    width: 300px;
+    height: 300px;
+
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(139,92,246,0.3),
+            rgba(0,217,255,0.05),
+            transparent 70%
+        );
+
+    border: 2px solid rgba(0,217,255,0.5);
+
+    box-shadow:
+        0 0 30px rgba(0,217,255,0.2),
+        inset 0 0 40px rgba(139,92,246,0.3);
+
+    animation: floating 4s ease-in-out infinite;
+}
+
+.universe-circle::before,
+.universe-circle::after {
+    content: "";
+
+    position: absolute;
+    inset: -20px;
+
+    border-radius: 50%;
+    border: 1px solid var(--primary);
+
+    animation: rotateCircle 10s linear infinite;
+}
+
+.universe-circle::after {
+    inset: -40px;
+
+    border-color: var(--secondary);
+
+    animation-direction: reverse;
+    animation-duration: 15s;
+}
+
+.universe-circle span {
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: 130px;
+    font-weight: 900;
+
+    color: white;
+
+    text-shadow:
+        0 0 20px var(--primary),
+        0 0 50px var(--secondary);
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes rotateCircle {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =========================================
+   7. TITRES DES SECTIONS
+   ========================================= */
+
+section {
+    scroll-margin-top: 100px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-title p {
+    color: var(--secondary);
+
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+.section-title h2 {
+    margin-top: 12px;
+
+    font-family: 'Orbitron', sans-serif;
+    font-size: 30px;
+}
+
+
+/* =========================================
+   8. MODES DE JEU
+   ========================================= */
+
+.games-section {
+    padding: 100px 8%;
+
+    background:
+        linear-gradient(
+            180deg,
+            #070710,
+            #0c0c1c,
+            #070710
+        );
+}
+
+.games-container {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 25px;
+}
+
+.game-card {
+    padding: 35px 25px;
+
+    min-height: 280px;
+
+    background: var(--card-background);
+
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    position: relative;
+    overflow: hidden;
+
+    transition: var(--transition);
+}
+
+.game-card::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 3px;
+
+    background: linear-gradient(
+        90deg,
+        var(--primary),
+        var(--secondary),
+        var(--accent)
+    );
+}
+
+.game-card:hover {
+    transform: translateY(-12px);
+
+    border-color: var(--primary);
+
+    box-shadow: var(--purple-glow);
+}
+
+.game-card i {
+    font-size: 35px;
+
+    color: var(--secondary);
+
+    margin-bottom: 25px;
+
+    filter: drop-shadow(0 0 10px var(--secondary));
+}
+
+.game-card h3 {
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.game-card p {
+    color: var(--text-muted);
+
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.game-card button {
+    background: transparent;
+
+    color: var(--secondary);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    border-bottom: 1px solid var(--secondary);
+
+    padding-bottom: 5px;
+
+    transition: var(--transition);
+}
+
+.game-card button:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+
+/* =========================================
+   9. COMPÉTITIONS
+   ========================================= */
+
+.competition-section {
+    padding: 110px 8%;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(139,92,246,0.2),
+            transparent 70%
+        );
+}
+
+.competition-section > p:first-child {
+    color: var(--accent);
+
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 5px;
+    font-size: 12px;
+}
+
+.competition-section h2 {
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: clamp(25px, 4vw, 45px);
+
+    margin: 25px 0;
+}
+
+.competition-section h2 span {
+    color: var(--secondary);
+}
+
+.competition-section > p:nth-of-type(2) {
+    max-width: 600px;
+
+    margin: auto;
+
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+#competition-button {
+    margin-top: 35px;
+
+    padding: 15px 30px;
+
+    color: white;
+
+    background: linear-gradient(
+        120deg,
+        var(--primary),
+        var(--accent)
+    );
+
+    border-radius: 7px;
+
+    font-weight: 600;
+
+    transition: var(--transition);
+}
+
+#competition-button:hover {
+    transform: scale(1.08);
+
+    box-shadow: 0 0 25px rgba(255,56,199,0.5);
+}
+
+
+/* =========================================
+   10. CLASSEMENTS
+   ========================================= */
+
+.rankings-section {
+    padding: 100px 8%;
+
+    text-align: center;
+}
+
+.rankings-section h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 30px;
+}
+
+.rankings-section > p {
+    margin-top: 15px;
+    color: var(--text-muted);
+}
+
+#ranking-list {
+    max-width: 700px;
+
+    margin: 40px auto 0;
+    padding: 30px;
+
+    background: var(--card-background);
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    color: var(--text-muted);
+}
+
+
+/* =========================================
+   11. PROFIL UTILISATEUR
+   ========================================= */
+
+.profile-section {
+    padding: 100px 8%;
+
+    text-align: center;
+
+    background: #0b0b19;
+}
+
+.profile-section h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 30px;
+
+    margin-bottom: 40px;
+}
+
+.profile-card {
+    max-width: 400px;
+
+    margin: auto;
+    padding: 40px;
+
+    background: var(--card-background);
+
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    transition: var(--transition);
+}
+
+.profile-card:hover {
+    border-color: var(--secondary);
+    box-shadow: var(--blue-glow);
+}
+
+.profile-card i {
+    font-size: 65px;
+
+    color: var(--secondary);
+
+    margin-bottom: 20px;
+}
+
+.profile-card h3 {
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 15px;
+}
+
+.profile-card p {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+#edit-profile {
+    margin-top: 25px;
+
+    padding: 12px 22px;
+
+    background: var(--primary);
+
+    color: white;
+    border-radius: 6px;
+
+    transition: var(--transition);
+}
+
+#edit-profile:hover {
+    background: var(--secondary);
+    color: #070710;
+}
+
+
+/* =========================================
+   12. PARAMÈTRES ET LANGUES
+   ========================================= */
+
+.settings-section {
+    padding: 90px 8%;
+
+    text-align: center;
+}
+
+.settings-section h2 {
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 35px;
+}
+
+.settings-card {
+    max-width: 450px;
+
+    margin: auto;
+    padding: 30px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    background: var(--card-background);
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.settings-card label {
+    font-size: 14px;
+}
+
+#language-select {
+    padding: 13px;
+
+    background: #080817;
+
+    color: white;
+
+    border: 1px solid var(--primary);
+    border-radius: 7px;
+
+    outline: none;
+}
+
+#language-select:focus {
+    box-shadow: var(--purple-glow);
+}
+
+
+/* =========================================
+   13. FOOTER
+   ========================================= */
+
+.footer {
+    padding: 55px 8%;
+
+    text-align: center;
+
+    background: #05050c;
+
+    border-top: 1px solid var(--border);
+}
+
+.footer .logo {
+    margin-bottom: 20px;
+}
+
+.footer p {
+    color: var(--text-muted);
+
+    font-size: 11px;
+    letter-spacing: 2px;
+
+    margin-top: 12px;
+}
+
+
+/* =========================================
+   14. ANIMATIONS GÉNÉRALES
+   ========================================= */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-content,
+.game-card,
+.profile-card {
+    animation: fadeIn 1s ease both;
+}
+
+
+/* =========================================
+   15. RESPONSIVE DESIGN
+   ========================================= */
+
+/* TABLETTES */
+
+@media screen and (max-width: 1000px) {
+
+    .header {
+        padding: 15px 4%;
+    }
+
+    .navigation {
+        gap: 15px;
+    }
+
+    .games-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        padding: 80px 5%;
+    }
+
+    .universe-circle {
+        width: 240px;
+        height: 240px;
+    }
+
+    .universe-circle span {
+        font-size: 100px;
+    }
+}
+
+
+/* TÉLÉPHONES */
+
+@media screen and (max-width: 700px) {
+
+    .header {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .navigation {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .navigation a {
+        font-size: 11px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+
+        padding: 70px 6%;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-visual {
+        margin-top: 40px;
+    }
+
+    .universe-circle {
+        width: 200px;
+        height: 200px;
+    }
+
+    .universe-circle span {
+        font-size: 80px;
+    }
+
+    .games-container {
+        grid-template-columns: 1fr;
+    }
+
+    .games-section,
+    .competition-section,
+    .rankings-section,
+    .profile-section,
+    .settings-section {
+        padding: 70px 6%;
+    }
+
+    .section-title h2 {
+        font-size: 23px;
+    }
+
+    .competition-section h2 {
+        font-size: 25px;
+    }
+
+    .header-actions {
+        justify-content: center;
+    }
+}
+
+
+/* PETITS ÉCRANS */
+
+@media screen and (max-width: 380px) {
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero-buttons button {
+        width: 100%;
+    }
+
+    .navigation {
+        gap: 10px;
+    }
+}
+
+
+/* =========================================
+   FIN DU CSS NEXIQVERSE
+   ========================================= */
